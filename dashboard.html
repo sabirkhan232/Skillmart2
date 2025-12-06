@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SkillMart</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="left">
+        <div class="profile-wrap">
+          <div id="profileCircle" class="profile-circle" title="Profile">U</div>
+          <div class="profile-name" id="profileName">Profile</div>
+        </div>
+        <!-- Create button next to profile -->
+        <button id="createBtn" class="btn-create"><i class="fa fa-plus"></i> Create</button>
+      </div>
+
+      <div class="auth-buttons" id="authButtons">
+        <button id="registerBtn" class="btn-outline">Register</button>
+        <button id="loginBtn" class="btn-primary">Login</button>
+      </div>
+
+      <div class="user-actions" id="userActions" style="display:none;">
+        <span id="userEmail" class="user-email"></span>
+        <button id="logoutBtn" class="btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="search-area">
+        <input id="searchInput" class="search-input" placeholder="Search name or service..." />
+        <button id="searchBtn" class="search-icon"><i class="fa fa-search"></i></button>
+      </section>
+<select id="categoryFilter">
+  <option value="">All Categories</option>
+
+  <!-- A -->
+  <option value="Accountant">Accountant</option>
+  <option value="Actor">Actor</option>
+  <option value="AC Repair">AC Repair</option>
+  <option value="Agriculture Worker">Agriculture Worker</option>
+  <option value="Air Hostess">Air Hostess</option>
+  <option value="Architect">Architect</option>
+  <option value="Artist">Artist</option>
+  <option value="Auto Mechanic">Auto Mechanic</option>
+
+  <!-- B -->
+  <option value="Baker">Baker</option>
+  <option value="Bank Officer">Bank Officer</option>
+  <option value="Barber">Barber</option>
+  <option value="Builder">Builder</option>
+  <option value="Businessman">Businessman</option>
+  <option value="Butcher">Butcher</option>
+
+  <!-- C -->
+  <option value="Calligrapher">Calligrapher</option>
+  <option value="Camera Man">Camera Man</option>
+  <option value="Car Dealer">Car Dealer</option>
+  <option value="Carpenter">Carpenter</option>
+  <option value="Cashier">Cashier</option>
+  <option value="Chef">Chef</option>
+  <option value="Cleaner">Cleaner</option>
+  <option value="Clerk">Clerk</option>
+  <option value="Construction Worker">Construction Worker</option>
+  <option value="Content Creator">Content Creator</option>
+  <option value="Cook">Cook</option>
+  <option value="Cobbler">Cobbler</option>
+  <option value="Courier Rider">Courier Rider</option>
+  <option value="CCTV Technician">CCTV Technician</option>
+
+  <!-- D -->
+  <option value="Data Entry">Data Entry</option>
+  <option value="Delivery Rider">Delivery Rider</option>
+  <option value="Dentist">Dentist</option>
+  <option value="Designer">Designer</option>
+  <option value="Digital Marketer">Digital Marketer</option>
+  <option value="Dish Washer">Dish Washer</option>
+  <option value="Doctor">Doctor</option>
+  <option value="Driver">Driver</option>
+
+  <!-- E -->
+  <option value="Electrician">Electrician</option>
+  <option value="Engineer">Engineer</option>
+  <option value="Event Planner">Event Planner</option>
+
+  <!-- F -->
+  <option value="Farmer">Farmer</option>
+  <option value="Fashion Designer">Fashion Designer</option>
+  <option value="Firefighter">Firefighter</option>
+  <option value="Fisherman">Fisherman</option>
+  <option value="Food Worker">Food Worker</option>
+
+  <!-- G -->
+  <option value="Gardener">Gardener</option>
+  <option value="Garments Worker">Garments Worker</option>
+  <option value="Graphic Designer">Graphic Designer</option>
+  <option value="Gym Trainer">Gym Trainer</option>
+
+  <!-- H -->
+  <option value="Hair Stylist">Hair Stylist</option>
+  <option value="Helper">Helper</option>
+  <option value="Hotel Worker">Hotel Worker</option>
+  <option value="House Maid">House Maid</option>
+
+  <!-- I -->
+  <option value="Imam">Imam</option>
+  <option value="Influencer">Influencer</option>
+  <option value="Interior Designer">Interior Designer</option>
+  <option value="IT Technician">IT Technician</option>
+
+  <!-- J -->
+  <option value="Journalist">Journalist</option>
+  <option value="Judge">Judge</option>
+
+  <!-- K -->
+  <option value="Khadim">Khadim</option>
+
+  <!-- L -->
+  <option value="Lab Technician">Lab Technician</option>
+  <option value="Lawyer">Lawyer</option>
+  <option value="Lecturer">Lecturer</option>
+  <option value="Librarian">Librarian</option>
+
+  <!-- M -->
+  <option value="Machine Operator">Machine Operator</option>
+  <option value="Makeup Artist">Makeup Artist</option>
+  <option value="Manager">Manager</option>
+  <option value="Mason">Mason</option>
+  <option value="Mechanic">Mechanic</option>
+  <option value="Mehndi Artist">Mehndi Artist</option>
+  <option value="Model">Model</option>
+
+  <!-- N -->
+  <option value="Nurse">Nurse</option>
+
+  <!-- O -->
+  <option value="Office Worker">Office Worker</option>
+  <option value="Other">Other</option>
+
+  <!-- P -->
+  <option value="Painter">Painter</option>
+  <option value="Patwari">Patwari</option>
+  <option value="Photographer">Photographer</option>
+  <option value="Pilot">Pilot</option>
+  <option value="Plumber">Plumber</option>
+  <option value="Police">Police</option>
+  <option value="Principal">Principal</option>
+  <option value="Professor">Professor</option>
+  <option value="Property Dealer">Property Dealer</option>
+
+  <!-- Q -->
+  <option value="Quran Teacher">Quran Teacher</option>
+
+  <!-- R -->
+  <option value="Receptionist">Receptionist</option>
+  <option value="Reporter">Reporter</option>
+  <option value="Restaurant Worker">Restaurant Worker</option>
+  <option value="Retailer">Retailer</option>
+
+  <!-- S -->
+  <option value="Salesman">Salesman</option>
+  <option value="Security Guard">Security Guard</option>
+  <option value="Shepherd">Shepherd</option>
+  <option value="Shopkeeper">Shopkeeper</option>
+  <option value="Social Media Manager">Social Media Manager</option>
+  <option value="Software Developer">Software Developer</option>
+  <option value="Solar Technician">Solar Technician</option>
+  <option value="Surgeon">Surgeon</option>
+  <option value="Sweeper">Sweeper</option>
+
+  <!-- T -->
+  <option value="Tailor">Tailor</option>
+  <option value="Teacher">Teacher</option>
+  <option value="Technician">Technician</option>
+  <option value="Tiles Worker">Tiles Worker</option>
+  <option value="Traffic Police">Traffic Police</option>
+  <option value="Translator">Translator</option>
+  <option value="Tutor">Tutor</option>
+
+  <!-- U -->
+  <option value="Uber/Careem Driver">Uber / Careem Driver</option>
+
+  <!-- V -->
+  <option value="Vendor">Vendor</option>
+  <option value="Video Editor">Video Editor</option>
+
+  <!-- W -->
+  <option value="Waiter">Waiter</option>
+  <option value="Web Developer">Web Developer</option>
+  <option value="Welder">Welder</option>
+  <option value="Writer">Writer</option>
+
+  <!-- X -->
+  <option value="X-Ray Technician">X-Ray Technician</option>
+
+  <!-- Z -->
+  <option value="Zookeeper">Zookeeper</option>
+</select>
+
+
+        <div class="toggle-group">
+          <button id="onlineFilter" class="toggle-btn active" data-val="">All</button>
+          <button id="onlineOnlyBtn" class="toggle-btn" data-val="online">Online</button>
+          <button id="offlineOnlyBtn" class="toggle-btn" data-val="offline">Offline</button>
+        </div>
+<!-- AREA FILTER (Dropdown + Searchable List) -->
+<div class="area-filter-wrapper">
+
+  <!-- Old Dropdown (Still Works) -->
+  <select id="areaFilter">
+    <option value="">All Areas</option>
+    <option value="City Center">City Center</option>
+    <option value="North">North</option>
+    <option value="South">South</option>
+    <option value="East">East</option>
+    <option value="West">West</option>
+  </select>
+
+  <!-- NEW Searchable Area Box -->
+  <div class="area-dropdown">
+      <input type="text" id="areaSearch" placeholder="Search area..." class="area-search" />
+      <div id="areaList" class="area-list"></div>
+  </div>
+
+</div>
+
+<br>
+      <br><section class="top-title">
+        <h2>Top All</h2>
+      </section>
+
+      <section id="cardsGrid" class="cards-grid">
+        <!-- service cards will be inserted here by JS -->
+      </section>
+
+      <div id="emptyState" class="empty-state" style="display:none;">
+        No services found. Create the first one!
+      </div>
+    </main>
+  </div>
+<!-- Create Service Modal -->
+<div id="createModal" class="modal">
+  <div class="modal-content">
+    <h3>Create Service</h3>
+
+    <form id="createForm">
+
+      <!-- Service Title -->
+      <label>Service Title</label>
+      <input id="svcTitle" required />
+
+      <!-- Category (FULL WORLDWIDE JOBS LIST) -->
+      <label >Category</label>
+      <select id="svcCategory" required>
+
+        <!-- Main Skills -->
+        <option>Plumber</option>
+        <option>Electrician</option>
+        <option>Mechanic</option>
+        <option>AC Repair</option>
+        <option>Refrigerator Repair</option>
+        <option>Carpenter</option>
+        <option>Painter</option>
+        <option>Welder</option>
+        <option>Tiles Worker</option>
+        <option>Mason</option>
+        <option>Driver</option>
+        <option>Taxi Driver</option>
+        <option>Bike Rider</option>
+        <option>Chef / Cook</option>
+        <option>Home Maid</option>
+        <option>Nanny / Babysitter</option>
+        <option>Security Guard</option>
+        <option>Waiter</option>
+        <option>Cleaner</option>
+        <option>Laundary / Press</option>
+
+        <!-- Professional Jobs -->
+        <option>Doctor</option>
+        <option>Nurse</option>
+        <option>Pharmacist</option>
+        <option>Teacher</option>
+        <option>Tutor</option>
+        <option>Software Developer</option>
+        <option>Graphic Designer</option>
+        <option>Video Editor</option>
+        <option>Photographer</option>
+        <option>Digital Marketer</option>
+        <option>Data Entry</option>
+        <option>Office Assistant</option>
+
+        <!-- Shop & Market Jobs -->
+        <option>Shopkeeper</option>
+        <option>Cashier</option>
+        <option>Salesman</option>
+        <option>Delivery Boy</option>
+        <option>Store Manager</option>
+
+        <!-- Village / Local Work -->
+        <option>Farmer</option>
+        <option>Milk Seller</option>
+        <option>Fruit Seller</option>
+        <option>Vegetable Seller</option>
+        <option>Gardener</option>
+        <option>Animal Care</option>
+
+        <!-- Home Based Work -->
+        <option>Stitching / Tailor</option>
+        <option>Beauty Parlor</option>
+        <option>Mehndi Artist</option>
+        <option>Baker / Cake Maker</option>
+
+        <!-- Transport Work -->
+        <option>Truck Driver</option>
+        <option>Loader</option>
+        <option>Cargo Handler</option>
+
+        <!-- Other -->
+        <option>Other</option>
+
+      </select>
+
+      <!-- Area -->
+      <label>Area</label>
+      <input id="svcArea" placeholder="e.g. Swabi – Dagai" required />
+
+      <!-- Contact Number -->
+      <label>Phone / Contact</label>
+      <input id="svcContact" placeholder="0300xxxxxxx" required />
+<label>WhatsApp Number (optional)</label>
+<input id="svcWhatsapp" placeholder="03xxxxxxxxx" />
+<label>Photo</label>
+<input type="file" id="svcPhoto" accept="image/*" />
+
+
+
+      <!-- Price -->
+      <label>Price Range (optional)</label>
+      <input id="svcPrice" placeholder="e.g., 300-800" />
+
+      <!-- Type -->
+      <label>Online or Offline</label>
+      <select id="svcOnline" required>
+        <option value="online">Online</option>
+        <option value="offline">Offline</option>
+      </select>
+
+      <!-- Description -->
+      <label>Short Description</label>
+      <textarea id="svcDesc" rows="3" placeholder="Short description"></textarea>
+
+      <!-- Buttons -->
+      <div class="modal-actions">
+        <button type="button" id="cancelCreate" class="btn-ghost">Cancel</button>
+        <button type="submit" class="btn-primary">Save Service</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Simple Login/Register Modal -->
+  <div id="authModal" class="modal small">
+    <div class="modal-content">
+      <h3 id="authTitle">Login</h3>
+      <form id="authForm">
+        <label>Email</label>
+        <input id="authEmail" type="email" required />
+        <label>Password</label>
+        <input id="authPass" type="password" required />
+        <div class="modal-actions">
+          <button type="button" id="cancelAuth" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary" id="authSubmit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Firebase + App JS -->
+  <script type="module" src="app.js"></script>
+</body>
